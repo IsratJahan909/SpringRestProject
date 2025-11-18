@@ -1,0 +1,59 @@
+<h1>{{ products.length }} Products</h1>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Product List</h2>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let product of products">
+      <div class="card shadow-sm h-100">
+        <!-- Fix image array -->
+        <img
+          [src]="product.imageUrls?.[0] || 'assets/no-image.png'"
+          class="card-img-top product-img"
+          alt="{{ product.name }}"
+        />
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">{{ product.description }}</p>
+
+          <div class="mt-auto">
+            <h5 class="text-primary mb-3">৳ {{ product.price }}</h5>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between">
+              <!-- View -->
+              <button
+                class="btn btn-outline-info btn-sm"
+                [routerLink]="['/view', product.id]"
+              >
+                view
+                <i class="bi bi-eye"></i>
+              </button>
+
+              <button
+                class="btn btn-outline-info btn-sm"
+                [routerLink]="['/edit', product.id]"
+              >
+                Edit
+                <i class="bi bi-eye"></i>
+              </button>
+
+              <button
+                class="btn btn-outline-danger btn-sm"
+                (click)="deleteProduct(product.id!)" >
+                Delete
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+
+            <!-- Add to Cart -->
+            <button class="btn btn-primary w-100 mt-3">
+              <i class="bi bi-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
